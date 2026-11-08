@@ -1,15 +1,26 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Delivery Options &amp; Booking – دي سكوير جلوبال</title>
-<link rel="icon" href="https://desquareglobal.com/wp-content/uploads/2026/08/cropped-favicon-270x270.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
-<script>document.documentElement.classList.add('js');</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-i18n="delivery.delivery_options_booking">Delivery Options &amp; Booking – دي سكوير جلوبال</title>
+<link href="https://desquareglobal.com/wp-content/uploads/2026/08/cropped-favicon-270x270.png" rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;family=Cairo+Play:wght@500&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" rel="stylesheet"/>
+<script>(function () {
+  var d = document.documentElement, l = null;
+  try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('dsg-lang'); } catch (e) {}
+  l = (l === 'ar') ? 'ar' : 'en';
+  window.__dsgLang = l;
+  d.classList.add('js');
+  if (l === 'ar') {
+    d.lang = 'ar'; d.dir = 'rtl'; d.classList.add('i18n-wait');
+    setTimeout(function () { d.classList.remove('i18n-wait'); }, 1500);
+  }
+})();</script>
 <style>
 
 /* ===================== Base (WordPress theme + Elementor defaults) ===================== */
@@ -19,7 +30,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:"Cairo",sans-serif;font-size:16px;line-height:1.5;color:#333;background:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:"Cairo",sans-serif;font-size:16px;line-height:1.5;color:#333;background:#fff;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;border:none;vertical-align:middle}
 a{color:#CC3366;text-decoration:none;background:transparent}
 h1,h2,h3,h4,h5,h6{margin:0;font-family:"Cairo",sans-serif}
@@ -73,8 +84,8 @@ button,input,select,textarea{font-family:inherit}
 .ib-title a{color:inherit}
 .ib-desc{margin:0;font-size:18px;line-height:29.7px}
 .ib-desc a{color:inherit}
-.ib-inline{flex-direction:row;align-items:flex-start;text-align:left}
-.ib-inline .ib-icon{margin:0 15px 0 0}
+.ib-inline{flex-direction:row;align-items:flex-start;text-align:start}
+.ib-inline .ib-icon{margin-block:0 0;margin-inline:0 15px}
 .ib-inline .ib-content{flex:1;min-width:0}
 
 /* ===================== Icon list ===================== */
@@ -83,7 +94,7 @@ button,input,select,textarea{font-family:inherit}
 .il li:not(:last-child){padding-bottom:8px}
 .il li:not(:first-child){margin-top:8px}
 .il li i{font-size:14px;width:17.5px;color:#0D72B9;flex-shrink:0;text-align:center}
-.il li span{padding-left:5px}
+.il li span{padding-inline-start:5px}
 
 /* ===================== Cards used across pages ===================== */
 .card{background:#fff;border:1px solid #E3EBF4;border-radius:18px;box-shadow:0 14px 35px -18px rgba(33,46,96,.2)}
@@ -103,7 +114,7 @@ button,input,select,textarea{font-family:inherit}
 @media (prefers-reduced-motion:reduce){.js [data-anim]{visibility:visible}.animated{animation:none!important}}
 
 /* ===================== Image carousel (Elementor image carousel) ===================== */
-.car{position:relative;overflow:hidden;width:100%}
+.car{position:relative;overflow:hidden;width:100%;direction:ltr}
 .car-track{display:flex;align-items:flex-start;transition:transform var(--spd,500ms) ease}
 .car-slide{flex:0 0 100%;text-align:center;padding-bottom:6px}
 .car-slide img{width:100%;height:auto;border-radius:12px}
@@ -111,9 +122,9 @@ button,input,select,textarea{font-family:inherit}
 .car.fade .car-slide{grid-area:1/1;opacity:0;transition:opacity var(--spd,1000ms) ease}
 .car.fade .car-slide.on{opacity:1;z-index:1}
 .car-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:none;border:0;padding:0;cursor:pointer;color:rgba(237,237,237,.9);font-size:25px;line-height:1;width:25px;height:25px;display:flex;align-items:center;justify-content:center}
-.car-prev{left:10px}.car-next{right:10px}
+.car-prev{inset-inline-start:10px}.car-next{inset-inline-end:10px}
 .car.dots{padding-bottom:30px}
-.car-dots{position:absolute;bottom:5px;left:0;right:0;display:flex;justify-content:center;gap:12px}
+.car-dots{position:absolute;bottom:5px;inset-inline-start:0;inset-inline-end:0;display:flex;justify-content:center;gap:12px}
 .car-dots span{width:6px;height:6px;border-radius:50%;background:#000;opacity:.2}
 .car-dots span.on{opacity:1}
 
@@ -125,24 +136,24 @@ button,input,select,textarea{font-family:inherit}
 .hdr-logo img{width:240px}
 .hdr-wids{width:12%}
 .hdr-wids img{width:151px}
-.hdr-menu{width:53.7%}
+.hdr-menu{width:53.7%;flex-direction:row!important}
 .hdr-btn{width:15.05%;align-items:flex-start!important}
 .nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;list-style:none;margin:0;padding:0}
 .nav > li{position:relative}
 .nav > li > a{display:flex;align-items:center;font-family:"Cairo",sans-serif;font-size:16px;line-height:16px;font-weight:700;color:#224A8D;margin:0 8px;text-transform:capitalize;transition:color .2s ease-in-out;cursor:pointer}
 .nav > li:hover > a,.nav > li.current > a{color:#0D72B9}
-.nav .caret{font-size:14px;margin-left:10px;line-height:1}
-.nav .sub{position:absolute;top:100%;left:8px;width:225px;list-style:none;margin:0;padding:0;opacity:0;visibility:hidden;transform:translateY(10px);
+.nav .caret{font-size:14px;margin-inline-start:10px;line-height:1}
+.nav .sub{position:absolute;top:100%;inset-inline-start:8px;width:225px;list-style:none;margin:0;padding:0;opacity:0;visibility:hidden;transform:translateY(10px);
   transition:opacity .3s ease-in-out,transform .3s linear,visibility .3s;z-index:20}
 .nav > li:hover > .sub,.nav > li:focus-within > .sub{opacity:1;visibility:visible;transform:none}
 .nav .sub a{display:block;font-family:"Cairo",sans-serif;font-size:14px;line-height:21px;font-weight:500;color:#DDE6F1;background:#0D72B9;padding:15px 20px;border-bottom:1px solid #DDE6F1;transition:color .3s ease-in-out}
 .nav .sub li:hover > a{color:#FFFFFF}
 .req-btn{display:inline-block;font-family:"Cairo",sans-serif;font-size:15px;line-height:15px;font-weight:400;color:#fff;background:#0D72B9;padding:15px 30px;border:2px solid #0D72B9;border-radius:4px;transition:.3s ease-in-out}
 .req-btn:hover,.req-btn:focus{color:#0D72B9;background:rgba(255,255,255,0)}
-.nav-toggle{display:none;background:none;border:0;cursor:pointer;color:#224A8D;font-size:24px;padding:8px;line-height:1}
+.nav-toggle{display:none;background:#0D72B9;border:0;border-radius:4px;cursor:pointer;color:#F5F8FC;font-size:25px;padding:0;line-height:1}
 .mnav-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:98}
-.mnav{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:100%;background:#17213D;transform:translateX(100%);transition:transform .3s ease-in-out;z-index:99;overflow-y:auto;padding-top:60px}
-.mnav-close{position:absolute;top:14px;right:16px;background:none;border:0;color:#fff;font-size:24px;cursor:pointer;line-height:1}
+.mnav{position:fixed;top:0;inset-inline-end:0;bottom:0;width:400px;max-width:100%;background:#17213D;transform:translateX(100%);transition:transform .3s ease-in-out;z-index:99;overflow-y:auto;padding-top:60px}
+.mnav-close{position:absolute;top:14px;inset-inline-end:16px;background:none;border:0;color:#fff;font-size:24px;cursor:pointer;line-height:1}
 .mnav ul{list-style:none;margin:0;padding:0}
 .mnav > ul > li > a{display:flex;justify-content:space-between;align-items:center;font-family:"Cairo",sans-serif;font-size:16px;font-weight:700;line-height:16px;color:#B5B5B5;background:#17213D;padding:18px 12px;border-bottom:1px solid rgba(230,230,230,.06);text-transform:capitalize}
 .mnav > ul > li:hover > a{color:#8DC3FF}
@@ -165,7 +176,7 @@ body.mnav-open .mnav-overlay{opacity:1;visibility:visible}
 .ft-main{background:#212E60 url("https://desquareglobal.com/wp-content/uploads/2026/08/footer.webp") no-repeat 50% 100%;background-size:cover;padding:0 24px;margin-top:-1px}
 .ft-main .in{flex-direction:row;align-items:flex-start;padding:48px 0}
 .ft-c1{width:39.8%;padding:10px;display:flex;flex-direction:column;gap:20px}
-.ft-c1 > a{display:block;height:105px}
+.ft-c1 > a{display:block;line-height:0;padding-bottom:7px}
 .ft-c1 img{width:300px}
 .ft-c1 p{font-size:16px;line-height:24px;color:#DDE6F1}
 .ft-col{width:20.1%;padding:10px;display:flex;flex-direction:column;gap:20px}
@@ -179,7 +190,7 @@ body.mnav-open .mnav-overlay{opacity:1;visibility:visible}
 .ft-contact li:not(:last-child){padding-bottom:3px}
 .ft-contact li:not(:first-child){margin-top:3px}
 .ft-contact i{font-size:20px;width:25px;color:#DDE6F1;margin-top:2px;flex-shrink:0;text-align:center}
-.ft-contact a,.ft-contact span.tx{padding-left:5px}
+.ft-contact a,.ft-contact span.tx{padding-inline-start:5px}
 .ft-social{display:flex;flex-wrap:wrap;gap:0 15px}
 .ft-social a{width:32px;height:32px;border-radius:10%;background:#DDE6F1;color:#212E60;display:flex;align-items:center;justify-content:center;font-size:20px}
 .ft-bottom{background:#DDE6F1;padding:0 10px}
@@ -188,31 +199,57 @@ body.mnav-open .mnav-overlay{opacity:1;visibility:visible}
 .ft-bottom a{color:#0D72B9}
 
 /* Floating call / WhatsApp buttons (as on the live site) */
-.float-btns{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;flex-direction:column;gap:12px}
+.float-btns{position:fixed;inset-inline-end:20px;bottom:20px;z-index:40;display:flex;flex-direction:column;gap:12px}
 .float-btns a{width:48px;height:48px;border-radius:50%;background:#22C55E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:transform .2s,background .2s}
 .float-btns a:hover{transform:scale(1.1);background:#16A34A}
 .float-btns a.wa i{font-size:26px}
+/* Floating "Translate (EN / AR)" button, beside the WhatsApp icon */
+.lang-fab{position:fixed;bottom:20px;inset-inline-end:80px;z-index:40;height:48px;padding:0 16px;display:flex;align-items:center;gap:8px;direction:ltr;border:0;border-radius:24px;background:#0D72B9;color:#fff;font-family:"Cairo",sans-serif;font-size:15px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:background .3s ease}
+.lang-fab:hover{background:#224A8D}
+.lang-fab:focus-visible{outline:3px solid #DDE6F1;outline-offset:2px}
+.lang-fab i{font-size:20px}
+.lang-fab .lf-off{opacity:.55}
+.lang-fab .lf-sep{opacity:.55;font-weight:400}
+@media (max-width:767px){.lang-fab{inset-inline-end:76px;bottom:20px;height:48px;padding:0 14px;font-size:14px}}
 
 /* ===================== Responsive: header + footer ===================== */
-@media (max-width:1024px){
-  .nav{display:none}
-  .nav-toggle{display:inline-flex}
-  .hdr-menu{align-items:flex-end!important;width:auto;flex:1}
-  .hdr-btn{width:auto;flex:0 0 auto}
-  .ft-cta .in,.ft-main .in{flex-direction:column}
-  .ft-cta-l,.ft-cta-r,.ft-c1,.ft-col{width:100%}
-}
-@media (max-width:767px){
-  .hdr{min-height:85px}
-  .hdr-logo{width:auto;flex:0 0 auto}
-  .hdr-logo img{width:151px}
-  .hdr-wids{width:auto;flex:0 0 auto}
-  .hdr-wids img{width:94px}
-  .hdr-menu{width:auto;flex:1}
+/* Tablet (768px to 1024px): measured on the live site. The live header box is 67% wide with three
+   50%-wide columns, so the menu button sits partly past the right edge, exactly as on the live site. */
+@media (min-width:768px) and (max-width:1024px){
+  .hdr{width:67%;margin:0 auto;min-height:0}
+  .hdr > div{width:50%!important;flex:none!important;padding:10px}
+  .hdr-logo a,.hdr-wids a{display:block;width:100%;line-height:0}
+  .hdr-logo a{padding-bottom:7px}
+  .hdr-wids a{padding-bottom:6px}
+  .hdr-logo img{width:100%}
+  .hdr-wids{align-items:flex-start!important}
+  .hdr-wids img{width:69%}
+  .hdr-menu{align-items:center!important;justify-content:center!important;position:relative}
   .hdr-btn{display:none!important}
-  .ft-cta{padding:0 24px}
-  .ft-cta-l h1{font-size:32px;line-height:32px}
-  .ft-main{padding:0 10px}
+}
+@media (max-width:1024px){
+  .nav,.hdr-menu > nav{display:none}
+  .nav-toggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0}
+}
+/* Phone (up to 767px) */
+@media (max-width:767px){
+  .hdr{min-height:86px;padding:15px 0}
+  .hdr > div{padding:0}
+  .hdr-logo{width:50%}
+  .hdr-logo img{width:151px}
+  .hdr-wids{width:25%;align-items:flex-start!important}
+  .hdr-wids img{width:94px}
+  .hdr-menu{width:20%;justify-content:flex-end!important;align-items:center!important}
+  .hdr-btn{display:none!important}
+  .ft-cta{padding:0 12px;background-size:cover;background-position:50% 50%}
+  .ft-cta .in{flex-direction:column;padding:12px 0}
+  .ft-cta-l,.ft-cta-r{width:100%}
+  .ft-cta-l h1{font-size:32px;line-height:32px;text-align:center}
+  .ft-cta-r .grid2{grid-template-columns:1fr}
+  .ft-cta-r .btn-wrap .btn{width:100%}
+  .ft-main{padding:0 5px}
+  .ft-main .in{flex-direction:column-reverse;padding:5px 0}
+  .ft-c1,.ft-col{width:100%}
 }
 
 /* ===================== This page ===================== */
@@ -290,268 +327,276 @@ body.mnav-open .mnav-overlay{opacity:1;visibility:visible}
   .dl-fmt .in{padding:42px 0}
 }
 
+
+/* ===================== Arabic (right-to-left) ===================== */
+html[lang="ar"] body,html[lang="ar"] body :not([class*="fa-"]){font-family:"Cairo",sans-serif}
+html[lang="ar"] :is(h1,h2,h3,h4,h5,h6){line-height:1.45!important;letter-spacing:0}
+html[lang="ar"] .ctr-title{line-height:45px}
+html[lang="ar"] .ctr-num .suf[data-i18n]{padding-inline-start:.3em}
+html[dir="rtl"] .fadeInLeft{animation-name:fadeInRight}
+html[dir="rtl"] .fadeInRight{animation-name:fadeInLeft}
+html[dir="rtl"] body:not(.mnav-open) .mnav{transform:translateX(-100%)}
+html[dir="rtl"] a[href^="tel:"],html[dir="rtl"] a[href*="wa.me"],html[dir="rtl"] .ltr{direction:ltr;unicode-bidi:isolate}
+html.i18n-wait body{opacity:0}
+html.lang-anim :is(.site-header,main,.site-footer,.float-btns,.lang-fab){transition:opacity .4s ease!important}
+html[dir="rtl"] .lang-fab{right:auto;left:80px}
+@media (max-width:767px){html[dir="rtl"] .lang-fab{left:76px}}
+html.lang-fade :is(.site-header,main,.site-footer,.float-btns,.lang-fab){opacity:0}
+html.lang-anim body{pointer-events:none}
+html.lang-anim body *:not(.site-header):not(main):not(.site-footer):not(.float-btns):not(.lang-fab){transition:none!important}
+html[dir="rtl"] .ft-contact a[href^="mailto:"]{overflow-wrap:anywhere;min-width:0}
+
 </style>
 </head>
 <body>
-
 <header class="site-header">
-  <div class="hdr">
-    <div class="hdr-logo">
-      <a href="index.html" aria-label="De Square Global home"><img src="https://desquareglobal.com/wp-content/uploads/2026/08/logo-1.webp" alt="De Square Global" /></a>
-    </div>
-    <div class="hdr-wids">
-      <a href="https://www.wids.org/" aria-label="WIDS"><img src="https://desquareglobal.com/wp-content/uploads/2026/08/wids-e1790802950941.webp" alt="WIDS" /></a>
-    </div>
-    <div class="hdr-menu">
-      <nav aria-label="Main menu">
-        <ul class="nav">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about-us.html">About Us</a></li>
-          <li class="current"><a href="delivery-options-booking.html">Delivery Options &amp; Booking</a></li>
-          <li><a href="our-clients.html">Our Clients</a></li>
-          <li class="has-sub"><a href="#" aria-haspopup="true">Programs<i class="fa-solid fa-angle-down caret" aria-hidden="true"></i></a>
-            <ul class="sub">
-              <li><a href="wids-dacum-facilitator-certificate.html">WIDS DACUM Facilitator Certificate</a></li>
-              <li><a href="wids-course-design-workshop.html">WIDS Course Design Workshop</a></li>
-            </ul>
-          </li>
-          <li><a href="contact-us.html">Contact Us</a></li>
-        </ul>
-      </nav>
-      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-    </div>
-    <div class="hdr-btn">
-      <a class="req-btn" href="contact-us.html">Request a Book</a>
-    </div>
-  </div>
-
-  <!-- Mobile / tablet menu -->
-  <div class="mnav-overlay"></div>
-  <nav class="mnav" aria-label="Mobile menu">
-    <button type="button" class="mnav-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about-us.html">About Us</a></li>
-      <li class="current"><a href="delivery-options-booking.html">Delivery Options &amp; Booking</a></li>
-      <li><a href="our-clients.html">Our Clients</a></li>
-      <li class="has-sub"><a href="#">Programs<i class="fa-solid fa-angle-down" aria-hidden="true"></i></a>
-        <ul class="msub">
-          <li><a href="wids-dacum-facilitator-certificate.html">WIDS DACUM Facilitator Certificate</a></li>
-          <li><a href="wids-course-design-workshop.html">WIDS Course Design Workshop</a></li>
-        </ul>
-      </li>
-      <li><a href="contact-us.html">Contact Us</a></li>
-    </ul>
-  </nav>
+<div class="hdr">
+<div class="hdr-logo">
+<a aria-label="De Square Global home" data-i18n-attr="aria-label:common.de_square_global_home" href="index.html"><img alt="De Square Global" data-i18n-attr="alt:common.de_square_global" src="https://desquareglobal.com/wp-content/uploads/2026/08/logo-1.webp"/></a>
+</div>
+<div class="hdr-wids">
+<a aria-label="WIDS" href="https://www.wids.org/"><img alt="WIDS" src="https://desquareglobal.com/wp-content/uploads/2026/08/wids-e1790802950941.webp"/></a>
+</div>
+<div class="hdr-menu">
+<nav aria-label="Main menu" data-i18n-attr="aria-label:common.main_menu">
+<ul class="nav">
+<li><a data-i18n="common.home" href="index.html">Home</a></li>
+<li><a data-i18n="common.about_us" href="about-us.html">About Us</a></li>
+<li class="current"><a data-i18n="common.delivery_options_booking" href="delivery-options-booking.html">Delivery Options &amp; Booking</a></li>
+<li><a data-i18n="common.our_clients" href="our-clients.html">Our Clients</a></li>
+<li class="has-sub"><a aria-haspopup="true" data-i18n="common.programs" href="#">Programs<i aria-hidden="true" class="fa-solid fa-angle-down caret"></i></a>
+<ul class="sub">
+<li><a data-i18n="common.wids_dacum_facilitator_certificate" href="wids-dacum-facilitator-certificate.html">WIDS DACUM Facilitator Certificate</a></li>
+<li><a data-i18n="common.wids_course_design_workshop" href="wids-course-design-workshop.html">WIDS Course Design Workshop</a></li>
+</ul>
+</li>
+<li><a data-i18n="common.contact_us" href="contact-us.html">Contact Us</a></li>
+</ul>
+</nav>
+<button aria-expanded="false" aria-label="Open menu" class="nav-toggle" data-i18n-attr="aria-label:common.open_menu" type="button"><i class="fa-solid fa-bars"></i></button>
+</div>
+<div class="hdr-btn">
+<a class="req-btn" data-i18n="common.request_a_book" href="contact-us.html">Request a Book</a>
+</div>
+</div>
+<!-- Mobile / tablet menu -->
+<div class="mnav-overlay"></div>
+<nav aria-label="Mobile menu" class="mnav" data-i18n-attr="aria-label:common.mobile_menu">
+<button aria-label="Close menu" class="mnav-close" data-i18n-attr="aria-label:common.close_menu" type="button"><i class="fa-solid fa-xmark"></i></button>
+<ul>
+<li><a data-i18n="common.home" href="index.html">Home</a></li>
+<li><a data-i18n="common.about_us" href="about-us.html">About Us</a></li>
+<li class="current"><a data-i18n="common.delivery_options_booking" href="delivery-options-booking.html">Delivery Options &amp; Booking</a></li>
+<li><a data-i18n="common.our_clients" href="our-clients.html">Our Clients</a></li>
+<li class="has-sub"><a data-i18n="common.programs" href="#">Programs<i aria-hidden="true" class="fa-solid fa-angle-down"></i></a>
+<ul class="msub">
+<li><a data-i18n="common.wids_dacum_facilitator_certificate" href="wids-dacum-facilitator-certificate.html">WIDS DACUM Facilitator Certificate</a></li>
+<li><a data-i18n="common.wids_course_design_workshop" href="wids-course-design-workshop.html">WIDS Course Design Workshop</a></li>
+</ul>
+</li>
+<li><a data-i18n="common.contact_us" href="contact-us.html">Contact Us</a></li>
+</ul>
+</nav>
 </header>
-
 <main>
-
 <!-- 1. For individuals -->
 <section class="sec dl-ind">
-  <div class="in">
-    <div class="col c1">
-      <div class="ib ib-inline">
-  <div class="ib-icon"><span class="ic" style="--ibg:#224A8D;--ifg:#F0F7FD"><i class="fa-solid fa-umbrella-beach" aria-hidden="true"></i></span></div>
-  <div class="ib-content"><h3 class="ib-title ">Learn &amp; Unwind — Training with a Getaway:</h3><p class="ib-desc ">Learn &amp; Unwind — Training with a Getaway: For participants traveling from Arab countries like Egypt, we can combine your in-person training with a getaway in destinations such as Sharm El-Sheikh or Hurghada. Ask us about flexible, travel-friendly training dates.</p></div>
+<div class="in">
+<div class="col c1">
+<div class="ib ib-inline">
+<div class="ib-icon"><span class="ic" style="--ibg:#224A8D;--ifg:#F0F7FD"><i aria-hidden="true" class="fa-solid fa-umbrella-beach"></i></span></div>
+<div class="ib-content"><h3 class="ib-title" data-i18n="delivery.learn_unwind_training_with_a_getaway">Learn &amp; Unwind — Training with a Getaway:</h3><p class="ib-desc" data-i18n="delivery.learn_unwind_training_with_a_getaway_2">Learn &amp; Unwind — Training with a Getaway: For participants traveling from Arab countries like Egypt, we can combine your in-person training with a getaway in destinations such as Sharm El-Sheikh or Hurghada. Ask us about flexible, travel-friendly training dates.</p></div>
 </div>
-      <div class="ib ib-inline">
-  <div class="ib-icon"><span class="ic" style="--ibg:#224A8D;--ifg:#F0F7FD"><i class="fa-solid fa-users" aria-hidden="true"></i></span></div>
-  <div class="ib-content"><h3 class="ib-title ">In-Person (Regional Sessions):</h3><p class="ib-desc ">Attend our scheduled sessions held in select cities across the region.</p></div>
+<div class="ib ib-inline">
+<div class="ib-icon"><span class="ic" style="--ibg:#224A8D;--ifg:#F0F7FD"><i aria-hidden="true" class="fa-solid fa-users"></i></span></div>
+<div class="ib-content"><h3 class="ib-title" data-i18n="delivery.in_person_regional_sessions">In-Person (Regional Sessions):</h3><p class="ib-desc" data-i18n="delivery.attend_our_scheduled_sessions_held_in">Attend our scheduled sessions held in select cities across the region.</p></div>
 </div>
-      <div class="ib ib-inline">
-  <div class="ib-icon"><span class="ic" style="--ibg:#224A8D;--ifg:#F0F7FD"><i class="fa-solid fa-laptop" aria-hidden="true"></i></span></div>
-  <div class="ib-content"><h3 class="ib-title ">Online (Live Virtual)</h3><p class="ib-desc ">Join live sessions from anywhere in the Arab world — no travel required. Full interaction with instructors and fellow participants, same certification upon completion.</p></div>
+<div class="ib ib-inline">
+<div class="ib-icon"><span class="ic" style="--ibg:#224A8D;--ifg:#F0F7FD"><i aria-hidden="true" class="fa-solid fa-laptop"></i></span></div>
+<div class="ib-content"><h3 class="ib-title" data-i18n="delivery.online_live_virtual">Online (Live Virtual)</h3><p class="ib-desc" data-i18n="delivery.join_live_sessions_from_anywhere_in">Join live sessions from anywhere in the Arab world — no travel required. Full interaction with instructors and fellow participants, same certification upon completion.</p></div>
 </div>
-    </div>
-    <div class="col c2" data-anim="fadeInRight">
-      <h2 class="t dl-h2">For Individuals</h2>
-      <div class="dl-txt"><p>You can register for any of our WIDS certification programs and choose the format that fits your schedule and location:</p></div>
-      <div class="pic" data-anim="fadeIn" data-speed="slow"><img src="https://desquareglobal.com/wp-content/uploads/2026/09/PHOTO-2026-09-07-15-26-53.jpg" alt="" loading="lazy" decoding="async" /></div>
-    </div>
-  </div>
+</div>
+<div class="col c2" data-anim="fadeInRight">
+<h2 class="t dl-h2" data-i18n="delivery.for_individuals">For Individuals</h2>
+<div class="dl-txt"><p data-i18n="delivery.you_can_register_for_any_of">You can register for any of our WIDS certification programs and choose the format that fits your schedule and location:</p></div>
+<div class="pic" data-anim="fadeIn" data-speed="slow"><img alt="" decoding="async" loading="lazy" src="https://desquareglobal.com/wp-content/uploads/2026/09/PHOTO-2026-09-07-15-26-53.jpg"/></div>
+</div>
+</div>
 </section>
-
 <!-- 2. For companies & institutions -->
 <section class="sec dl-co">
-  <div class="in">
-    <div class="col c1" data-anim="fadeIn">
-      <div class="pic"><img src="https://desquareglobal.com/wp-content/uploads/2026/09/PHOTO-2026-09-07-12-55-54-1024x768.jpg" alt="" loading="lazy" decoding="async" /></div>
-      <h2 class="t dl-h2">For Companies &amp; Institutions</h2>
-      <div class="dl-txt"><p>We work with organizations to design a training experience that fits their goals, headcount, and schedule:</p></div>
-      <div class="btn-wrap" data-anim="fadeInLeft"><a class="btn hv-grow" href="contact-us.html" style="--bg:#224A8D;--fg:#F5F8FC;--hbg:#0D72B9;--hfg:#F5F8FC">Request a Consultation</a></div>
-    </div>
-    <div class="col c2">
-      <div class="dl-card">
-        <div class="ib">
-  <div class="ib-icon"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i class="fa-solid fa-building" aria-hidden="true"></i></span></div>
-  <div class="ib-content"><h3 class="ib-title ">On-Site at Your Institution</h3><p class="ib-desc ">Our certified facilitators come to you. We deliver the full program at your company or campus, using your real projects and teams as working examples.</p></div>
+<div class="in">
+<div class="col c1" data-anim="fadeIn">
+<div class="pic"><img alt="" decoding="async" loading="lazy" src="https://desquareglobal.com/wp-content/uploads/2026/09/PHOTO-2026-09-07-12-55-54-1024x768.jpg"/></div>
+<h2 class="t dl-h2" data-i18n="delivery.for_companies_institutions">For Companies &amp; Institutions</h2>
+<div class="dl-txt"><p data-i18n="delivery.we_work_with_organizations_to_design">We work with organizations to design a training experience that fits their goals, headcount, and schedule:</p></div>
+<div class="btn-wrap" data-anim="fadeInLeft"><a class="btn hv-grow" data-i18n="common.request_a_consultation" href="contact-us.html" style="--bg:#224A8D;--fg:#F5F8FC;--hbg:#0D72B9;--hfg:#F5F8FC">Request a Consultation</a></div>
 </div>
-      </div>
-      <div class="dl-card">
-        <div class="ib">
-  <div class="ib-icon"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span></div>
-  <div class="ib-content"><h3 class="ib-title ">In-Person at a Regional Venue</h3><p class="ib-desc ">Prefer to bring your team off-site? We can host your group at one of our regional training locations.</p></div>
+<div class="col c2">
+<div class="dl-card">
+<div class="ib">
+<div class="ib-icon"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i aria-hidden="true" class="fa-solid fa-building"></i></span></div>
+<div class="ib-content"><h3 class="ib-title" data-i18n="delivery.on_site_at_your_institution">On-Site at Your Institution</h3><p class="ib-desc" data-i18n="delivery.our_certified_facilitators_come_to_you">Our certified facilitators come to you. We deliver the full program at your company or campus, using your real projects and teams as working examples.</p></div>
 </div>
-      </div>
-      <div class="dl-card sq">
-        <div class="ib">
-  <div class="ib-icon"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i class="fa-solid fa-desktop" aria-hidden="true"></i></span></div>
-  <div class="ib-content"><h3 class="ib-title ">Online (Live Virtual)</h3><p class="ib-desc ">Train your entire team remotely, without travel costs or downtime — ideal for teams spread across multiple cities or countries.</p></div>
 </div>
-      </div>
-      <div class="dl-card">
-        <div class="ib">
-  <div class="ib-icon"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></span></div>
-  <div class="ib-content"><h3 class="ib-title ">Hybrid Delivery:</h3><p class="ib-desc ">Combine in-person and virtual attendance in the same session — perfect for teams split between headquarters and branch offices.</p></div>
+<div class="dl-card">
+<div class="ib">
+<div class="ib-icon"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i aria-hidden="true" class="fa-solid fa-location-dot"></i></span></div>
+<div class="ib-content"><h3 class="ib-title" data-i18n="delivery.in_person_at_a_regional_venue">In-Person at a Regional Venue</h3><p class="ib-desc" data-i18n="delivery.prefer_to_bring_your_team_off">Prefer to bring your team off-site? We can host your group at one of our regional training locations.</p></div>
 </div>
-      </div>
-    </div>
-  </div>
+</div>
+<div class="dl-card sq">
+<div class="ib">
+<div class="ib-icon"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i aria-hidden="true" class="fa-solid fa-desktop"></i></span></div>
+<div class="ib-content"><h3 class="ib-title" data-i18n="delivery.online_live_virtual">Online (Live Virtual)</h3><p class="ib-desc" data-i18n="delivery.train_your_entire_team_remotely_without">Train your entire team remotely, without travel costs or downtime — ideal for teams spread across multiple cities or countries.</p></div>
+</div>
+</div>
+<div class="dl-card">
+<div class="ib">
+<div class="ib-icon"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i aria-hidden="true" class="fa-solid fa-diagram-project"></i></span></div>
+<div class="ib-content"><h3 class="ib-title" data-i18n="delivery.hybrid_delivery">Hybrid Delivery:</h3><p class="ib-desc" data-i18n="delivery.combine_in_person_and_virtual_attendance">Combine in-person and virtual attendance in the same session — perfect for teams split between headquarters and branch offices.</p></div>
+</div>
+</div>
+</div>
+</div>
 </section>
-
 <!-- 3. How it works for companies -->
 <section class="sec dl-how">
-  <div class="in">
-    <h2 class="t dl-h2">How It Works for Companies</h2>
-    <div class="dl-grid">
-      <div class="dl-step">
-        <div class="num">1</div>
-        <div class="si"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i class="fa-solid fa-comments" aria-hidden="true"></i></span></div>
-        <h3>Reach out to us with your team size, goals, and preferred format</h3>
-      </div>
-      <div class="dl-step">
-        <div class="num">2</div>
-        <div class="si"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span></div>
-        <h3>We propose a tailored schedule and delivery plan</h3>
-      </div>
-      <div class="dl-step">
-        <div class="num">3</div>
-        <div class="si"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span></div>
-        <h3>We confirm dates, location (or virtual setup), and materials</h3>
-      </div>
-      <div class="dl-step">
-        <div class="num">4</div>
-        <div class="si"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i class="fa-solid fa-certificate" aria-hidden="true"></i></span></div>
-        <h3>Your team completes the program and receives WIDS certification</h3>
-      </div>
-    </div>
-  </div>
+<div class="in">
+<h2 class="t dl-h2" data-i18n="delivery.how_it_works_for_companies">How It Works for Companies</h2>
+<div class="dl-grid">
+<div class="dl-step">
+<div class="num">1</div>
+<div class="si"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i aria-hidden="true" class="fa-solid fa-comments"></i></span></div>
+<h3 data-i18n="delivery.reach_out_to_us_with_your">Reach out to us with your team size, goals, and preferred format</h3>
+</div>
+<div class="dl-step">
+<div class="num">2</div>
+<div class="si"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i aria-hidden="true" class="fa-solid fa-file-lines"></i></span></div>
+<h3 data-i18n="delivery.we_propose_a_tailored_schedule_and">We propose a tailored schedule and delivery plan</h3>
+</div>
+<div class="dl-step">
+<div class="num">3</div>
+<div class="si"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i aria-hidden="true" class="fa-solid fa-circle-check"></i></span></div>
+<h3 data-i18n="delivery.we_confirm_dates_location_or_virtual">We confirm dates, location (or virtual setup), and materials</h3>
+</div>
+<div class="dl-step">
+<div class="num">4</div>
+<div class="si"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i aria-hidden="true" class="fa-solid fa-certificate"></i></span></div>
+<h3 data-i18n="delivery.your_team_completes_the_program_and">Your team completes the program and receives WIDS certification</h3>
+</div>
+</div>
+</div>
 </section>
-
 <!-- 4. Choose your format -->
 <section class="sec dl-fmt">
-  <div class="in">
-    <h2 class="t dl-h2">Choose your format</h2>
-    <div class="dl-grid">
-      <div class="dl-card">
-        <div class="ib">
-  <div class="ib-icon"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i class="fa-solid fa-laptop" aria-hidden="true"></i></span></div>
-  <div class="ib-content"><h3 class="ib-title ">Online</h3><p class="ib-desc ">Best for individuals or teams who want flexibility without travel</p></div>
+<div class="in">
+<h2 class="t dl-h2" data-i18n="delivery.choose_your_format">Choose your format</h2>
+<div class="dl-grid">
+<div class="dl-card">
+<div class="ib">
+<div class="ib-icon"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i aria-hidden="true" class="fa-solid fa-laptop"></i></span></div>
+<div class="ib-content"><h3 class="ib-title" data-i18n="common.online">Online</h3><p class="ib-desc" data-i18n="delivery.best_for_individuals_or_teams_who">Best for individuals or teams who want flexibility without travel</p></div>
 </div>
-      </div>
-      <div class="dl-card">
-        <div class="ib">
-  <div class="ib-icon"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i class="fa-solid fa-user-group" aria-hidden="true"></i></span></div>
-  <div class="ib-content"><h3 class="ib-title ">In-Person</h3><p class="ib-desc ">Best for those who prefer hands-on, face-to-face learning</p></div>
 </div>
-      </div>
-      <div class="dl-card">
-        <div class="ib">
-  <div class="ib-icon"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i class="fa-solid fa-shuffle" aria-hidden="true"></i></span></div>
-  <div class="ib-content"><h3 class="ib-title ">Hybrid</h3><p class="ib-desc ">Best for fixed teams — some on-site, some remote</p></div>
+<div class="dl-card">
+<div class="ib">
+<div class="ib-icon"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i aria-hidden="true" class="fa-solid fa-user-group"></i></span></div>
+<div class="ib-content"><h3 class="ib-title" data-i18n="common.in_person">In-Person</h3><p class="ib-desc" data-i18n="delivery.best_for_those_who_prefer_hands">Best for those who prefer hands-on, face-to-face learning</p></div>
 </div>
-      </div>
-      <div class="dl-card sq">
-        <div class="ib">
-  <div class="ib-icon"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i class="fa-solid fa-building" aria-hidden="true"></i></span></div>
-  <div class="ib-content"><h3 class="ib-title ">On-Site (In-House)</h3><p class="ib-desc ">Best for companies training multiple employees together.</p></div>
 </div>
-      </div>
-    </div>
-  </div>
+<div class="dl-card">
+<div class="ib">
+<div class="ib-icon"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i aria-hidden="true" class="fa-solid fa-shuffle"></i></span></div>
+<div class="ib-content"><h3 class="ib-title" data-i18n="common.hybrid">Hybrid</h3><p class="ib-desc" data-i18n="delivery.best_for_fixed_teams_some_on">Best for fixed teams — some on-site, some remote</p></div>
+</div>
+</div>
+<div class="dl-card sq">
+<div class="ib">
+<div class="ib-icon"><span class="ic" style="--ibg:#0D72B9;--ifg:#F0F7FD"><i aria-hidden="true" class="fa-solid fa-building"></i></span></div>
+<div class="ib-content"><h3 class="ib-title" data-i18n="delivery.on_site_in_house">On-Site (In-House)</h3><p class="ib-desc" data-i18n="delivery.best_for_companies_training_multiple_employees">Best for companies training multiple employees together.</p></div>
+</div>
+</div>
+</div>
+</div>
 </section>
-
 <!-- 5. Request a consultation -->
 <section class="sec dl-end">
-  <div class="in">
-    <div class="btn-wrap al-c" data-anim="fadeInLeft"><a class="btn hv-grow" href="contact-us.html" style="--bg:#224A8D;--fg:#F5F8FC;--hbg:#0D72B9;--hfg:#F5F8FC">Request a Consultation</a></div>
-  </div>
-</section>
-
-</main>
-
-<footer class="site-footer">
-  <!-- Footer call to action -->
-  <div class="sec ft-cta">
-    <div class="in">
-      <div class="ft-cta-l"><h1>Performance - Based curriculum for Real- World Results</h1></div>
-      <div class="ft-cta-r">
-        <div class="grid2">
-          <div class="btn-wrap al-r" data-anim="fadeInLeft"><a class="btn hv-grow" href="contact-us.html" style="--bg:#F5F8FC;--fg:#212E60;--hbg:#FFFFFF;--hfg:#212E60">Request a Consultation</a></div>
-          <div class="btn-wrap" data-anim="fadeInUp" data-speed="slow"><a class="btn" href="index.html#programs" style="--bg:transparent;--fg:#F5F8FC;--bw:2px;--bd:#F5F8FC;--hbg:#FFFFFF;--hfg:#0D72B9">Explore Our Programs</a></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer columns -->
-  <div class="sec ft-main">
-    <div class="in">
-      <div class="ft-c1">
-        <a href="index.html"><img src="https://desquareglobal.com/wp-content/uploads/2026/08/logo-1-300x98.webp" alt="De Square Global" /></a>
-        <p>Let’s design your next industry-aligned curriculum together. Contact De Square Global today.</p>
-        <div class="ft-social">
-          <a href="https://facebook.com/desquareglobal" target="_blank" rel="noopener" class="hv-shrink" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="https://www.instagram.com/desquareglobal" target="_blank" rel="noopener" class="hv-shrink" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://www.tiktok.com/@de.square.global" target="_blank" rel="noopener" class="hv-shrink" aria-label="Tiktok"><i class="fa-brands fa-tiktok"></i></a>
-          <a href="https://x.com/DeSquareGlobal" target="_blank" rel="noopener" class="hv-shrink" aria-label="X-twitter"><i class="fa-brands fa-x-twitter"></i></a>
-          <a href="https://www.snapchat.com/add/desquareglobal" target="_blank" rel="noopener" class="hv-shrink" aria-label="Snapchat"><i class="fa-brands fa-snapchat"></i></a>
-          <a href="https://www.linkedin.com/company/de-square-global/" target="_blank" rel="noopener" class="hv-shrink" aria-label="Linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://youtube.com/@desquareglobal" target="_blank" rel="noopener" class="hv-shrink" aria-label="Youtube"><i class="fa-brands fa-youtube"></i></a>
-        </div>
-      </div>
-      <div class="ft-col">
-        <h5>Quick Links</h5>
-        <ul class="ft-links">
-          <li><a href="about-us.html">About us</a></li>
-          <li><a href="our-clients.html">Trusted By</a></li>
-          <li><a href="delivery-options-booking.html">Delivery Options</a></li>
-          <li><a href="contact-us.html">Contact</a></li>
-        </ul>
-      </div>
-      <div class="ft-col">
-        <h5>Programs</h5>
-        <ul class="ft-links">
-          <li><a href="wids-dacum-facilitator-certificate.html">WIDS DACUM Facilitator Workshop</a></li>
-          <li><a href="wids-course-design-workshop.html">WIDS Course Design Workshop</a></li>
-        </ul>
-      </div>
-      <div class="ft-col">
-        <h5>Contact Us</h5>
-        <ul class="ft-links ft-contact">
-          <li><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/96592298828">+ 965 9229 8828</a></li>
-          <li><i class="fa-solid fa-phone"></i><a href="tel:+96592298828">+ 965 9229 8828</a></li>
-          <li><i class="fa-solid fa-envelopes-bulk"></i><a href="mailto:info@desquareglobal.com">info@desquareglobal.com</a></li>
-          <li><i class="fa-solid fa-location-dot"></i><span class="tx">Plot 6, Block 14، Yaqoub Tower, Qibla, Kuwait</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bottom bar -->
-  <div class="sec ft-bottom">
-    <div class="in">
-      <div class="tx"><strong>All rights reserved to the company © 2026 | <a href="index.html">Dsquare Global</a></strong></div>
-    </div>
-  </div>
-</footer>
-
-<div class="float-btns">
-  <a href="tel:+96592298828" aria-label="Call us"><i class="fa-solid fa-phone"></i></a>
-  <a href="https://wa.me/96592298828" class="wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<div class="in">
+<div class="btn-wrap al-c" data-anim="fadeInLeft"><a class="btn hv-grow" data-i18n="common.request_a_consultation" href="contact-us.html" style="--bg:#224A8D;--fg:#F5F8FC;--hbg:#0D72B9;--hfg:#F5F8FC">Request a Consultation</a></div>
 </div>
-
+</section>
+</main>
+<footer class="site-footer">
+<!-- Footer call to action -->
+<div class="sec ft-cta">
+<div class="in">
+<div class="ft-cta-l"><h1 data-i18n="common.performance_based_curriculum_for_real_world">Performance - Based curriculum for Real- World Results</h1></div>
+<div class="ft-cta-r">
+<div class="grid2">
+<div class="btn-wrap al-r" data-anim="fadeInLeft"><a class="btn hv-grow" data-i18n="common.request_a_consultation" href="contact-us.html" style="--bg:#F5F8FC;--fg:#212E60;--hbg:#FFFFFF;--hfg:#212E60">Request a Consultation</a></div>
+<div class="btn-wrap" data-anim="fadeInUp" data-speed="slow"><a class="btn" data-i18n="common.explore_our_programs_2" href="index.html#programs" style="--bg:transparent;--fg:#F5F8FC;--bw:2px;--bd:#F5F8FC;--hbg:#FFFFFF;--hfg:#0D72B9">Explore Our Programs</a></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer columns -->
+<div class="sec ft-main">
+<div class="in">
+<div class="ft-c1">
+<a href="index.html"><img alt="De Square Global" data-i18n-attr="alt:common.de_square_global" src="https://desquareglobal.com/wp-content/uploads/2026/08/logo-1-300x98.webp"/></a>
+<p data-i18n="common.let_s_design_your_next_industry">Let’s design your next industry-aligned curriculum together. Contact De Square Global today.</p>
+<div class="ft-social">
+<a aria-label="Facebook" class="hv-shrink" data-i18n-attr="aria-label:common.facebook" href="https://facebook.com/desquareglobal" rel="noopener" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+<a aria-label="Instagram" class="hv-shrink" data-i18n-attr="aria-label:common.instagram" href="https://www.instagram.com/desquareglobal" rel="noopener" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+<a aria-label="Tiktok" class="hv-shrink" data-i18n-attr="aria-label:common.tiktok" href="https://www.tiktok.com/@de.square.global" rel="noopener" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+<a aria-label="X-twitter" class="hv-shrink" data-i18n-attr="aria-label:common.x_twitter" href="https://x.com/DeSquareGlobal" rel="noopener" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+<a aria-label="Snapchat" class="hv-shrink" data-i18n-attr="aria-label:common.snapchat" href="https://www.snapchat.com/add/desquareglobal" rel="noopener" target="_blank"><i class="fa-brands fa-snapchat"></i></a>
+<a aria-label="Linkedin" class="hv-shrink" data-i18n-attr="aria-label:common.linkedin" href="https://www.linkedin.com/company/de-square-global/" rel="noopener" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+<a aria-label="Youtube" class="hv-shrink" data-i18n-attr="aria-label:common.youtube" href="https://youtube.com/@desquareglobal" rel="noopener" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+</div>
+</div>
+<div class="ft-col">
+<h5 data-i18n="common.quick_links">Quick Links</h5>
+<ul class="ft-links">
+<li><a data-i18n="common.about_us_2" href="about-us.html">About us</a></li>
+<li><a data-i18n="common.trusted_by" href="our-clients.html">Trusted By</a></li>
+<li><a data-i18n="common.delivery_options" href="delivery-options-booking.html">Delivery Options</a></li>
+<li><a data-i18n="common.contact" href="contact-us.html">Contact</a></li>
+</ul>
+</div>
+<div class="ft-col">
+<h5 data-i18n="common.programs_2">Programs</h5>
+<ul class="ft-links">
+<li><a data-i18n="common.wids_dacum_facilitator_workshop" href="wids-dacum-facilitator-certificate.html">WIDS DACUM Facilitator Workshop</a></li>
+<li><a data-i18n="common.wids_course_design_workshop" href="wids-course-design-workshop.html">WIDS Course Design Workshop</a></li>
+</ul>
+</div>
+<div class="ft-col">
+<h5 data-i18n="common.contact_us">Contact Us</h5>
+<ul class="ft-links ft-contact">
+<li><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/96592298828">+ 965 9229 8828</a></li>
+<li><i class="fa-solid fa-phone"></i><a href="tel:+96592298828">+ 965 9229 8828</a></li>
+<li><i class="fa-solid fa-envelopes-bulk"></i><a href="mailto:info@desquareglobal.com">info@desquareglobal.com</a></li>
+<li><i class="fa-solid fa-location-dot"></i><span class="tx" data-i18n="common.plot_6_block_14_yaqoub_tower">Plot 6, Block 14، Yaqoub Tower, Qibla, Kuwait</span></li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Bottom bar -->
+<div class="sec ft-bottom">
+<div class="in">
+<div class="tx"><strong data-i18n="common.all_rights_reserved_to_the_company">All rights reserved to the company © 2026 | <a data-i18n="common.dsquare_global" href="index.html">Dsquare Global</a></strong></div>
+</div>
+</div>
+</footer>
+<div class="float-btns">
+<a aria-label="Call us" data-i18n-attr="aria-label:common.call_us" href="tel:+96592298828"><i class="fa-solid fa-phone"></i></a>
+<a aria-label="Chat on WhatsApp" class="wa" data-i18n-attr="aria-label:common.chat_on_whatsapp" href="https://wa.me/96592298828" rel="noopener" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+</div>
+<button aria-label="Translate (EN / AR)" class="lang-fab" data-no-i18n="" title="Translate (EN / AR)" type="button">
+<i aria-hidden="true" class="fa-solid fa-language"></i><span class="lf-en">EN</span><span class="lf-sep">/</span><span class="lf-ar">AR</span>
+</button>
 <script>
 
 (function () {
@@ -650,6 +695,91 @@ body.mnav-open .mnav-overlay{opacity:1;visibility:visible}
   });
 })();
 
+</script>
+<script type="application/json" id="i18n-data">{"en":{"common.de_square_global_home":"De Square Global home","common.de_square_global":"De Square Global","common.main_menu":"Main menu","common.home":"Home","common.about_us":"About Us","common.delivery_options_booking":"Delivery Options & Booking","common.our_clients":"Our Clients","common.programs":"Programs{0}","common.wids_dacum_facilitator_certificate":"WIDS DACUM Facilitator Certificate","common.wids_course_design_workshop":"WIDS Course Design Workshop","common.contact_us":"Contact Us","common.open_menu":"Open menu","common.request_a_book":"Request a Book","common.mobile_menu":"Mobile menu","common.close_menu":"Close menu","common.explore_our_programs":"Explore Our Programs →","common.about_de_square_global":"ABOUT DE SQUARE GLOBAL","common.delivery_options":"Delivery Options","common.wids_dacum_facilitator_workshop":"WIDS DACUM Facilitator Workshop","common.trusted_across_the_region":"TRUSTED ACROSS THE REGION","common.working_with_leading_educational_institutions":"Working with Leading Educational Institutions","common.view_all_our_clients":"View All Our Clients →","common.online":"Online","common.in_person":"In-Person","common.hybrid":"Hybrid","common.our_experts":"Our Experts","common.learn_from_experienced_curriculum_professionals":"Learn from Experienced Curriculum Professionals","common.khaled_alduraie":"Khaled Alduraie","common.curriculum_design_consultant":"Curriculum Design Consultant","common.view_profile":"{0}View Profile","common.leah_osborn":"Leah Osborn","common.ph_d_director_wids_division":"Ph.D., Director – WIDS Division","common.melinda_schroepfer":"Melinda Schroepfer","common.wids_learning_design_consultant":"WIDS Learning Design Consultant","common.owen_smith":"Owen Smith","common.lynn_neitzel":"Lynn Neitzel","common.performance_based_curriculum_for_real_world":"Performance - Based curriculum for Real- World Results","common.request_a_consultation":"Request a Consultation","common.explore_our_programs_2":"Explore Our Programs","common.let_s_design_your_next_industry":"Let’s design your next industry-aligned curriculum together. Contact De Square Global today.","common.facebook":"Facebook","common.instagram":"Instagram","common.tiktok":"Tiktok","common.x_twitter":"X-twitter","common.snapchat":"Snapchat","common.linkedin":"Linkedin","common.youtube":"Youtube","common.quick_links":"Quick Links","common.about_us_2":"About us","common.trusted_by":"Trusted By","common.contact":"Contact","common.programs_2":"Programs","common.plot_6_block_14_yaqoub_tower":"Plot 6, Block 14، Yaqoub Tower, Qibla, Kuwait","common.all_rights_reserved_to_the_company":"All rights reserved to the company © 2026 | {0}","common.dsquare_global":"Dsquare Global","common.call_us":"Call us","common.chat_on_whatsapp":"Chat on WhatsApp","common.format_options":"Format Options","common.in_person_on_site":"In-Person (on-site)","common.virtual_live_online_via_video_conferencing":"Virtual (live online via video conferencing)","common.hybrid_delivery_available_upon_request":"Hybrid delivery available upon request","common.training_details":"Training Details","common.duration_5_full_days":"Duration: 5 Full Days","common.cohort_size_up_to_20_participants":"Cohort Size: Up to 20 Participants","common.language_english_arabic":"Language: English/Arabic","common.5_day_workshop_schedule":"5-Day Workshop Schedule","common.day_01":"Day 01","common.day_02":"Day 02","common.day_03":"Day 03","common.day_04":"Day 04","common.day_05":"Day 05","common.workshop_competencies":"Workshop Competencies","common.who_should_attend":"Who Should Attend","common.curriculum_developers_and_instructional_designer":"Curriculum developers and instructional designers","common.prerequisites":"Prerequisites","common.about_wids":"About WIDS","common.wids_in_the_middle_east":"WIDS in the Middle East","common.in_2018_de_square_global_for":"In 2018, De Square Global for Educational Consulting Co. based in Kuwait, became the exclusive agent and distributor of {0} software and services in the GCC countries: Bahrain, Kuwait, Oman, Qatar, Saudi Arabia, and the United Arab Emirates. In 2023, De Square Global also became the exclusive agent and distributor of {1} software and services in Egypt, Iraq, Jordan, Lebanon, Libya, and Yemen. No other agent or distributor holds these rights in these countries. Backed by more than 50 years of combined experience in teaching, academic leadership, and curriculum design, the De Square Global team delivers {2} solutions, consulting, and training to help institutions build industry-aligned, learner-centered programs.","common.6602_normandy_lane_madison_wi_53719":"{0} | 6602 Normandy Lane, Madison, WI 53719 | {1} | {2}","common.www_wids_org":"www.wids.org","common.worldwide_instructional_design_system_empowering":"Worldwide Instructional Design System | Empowering Educators. Advancing Workforce.","delivery.delivery_options_booking":"Delivery Options & Booking – دي سكوير جلوبال","delivery.learn_unwind_training_with_a_getaway":"Learn & Unwind — Training with a Getaway:","delivery.learn_unwind_training_with_a_getaway_2":"Learn & Unwind — Training with a Getaway: For participants traveling from Arab countries like Egypt, we can combine your in-person training with a getaway in destinations such as Sharm El-Sheikh or Hurghada. Ask us about flexible, travel-friendly training dates.","delivery.in_person_regional_sessions":"In-Person (Regional Sessions):","delivery.attend_our_scheduled_sessions_held_in":"Attend our scheduled sessions held in select cities across the region.","delivery.online_live_virtual":"Online (Live Virtual)","delivery.join_live_sessions_from_anywhere_in":"Join live sessions from anywhere in the Arab world — no travel required. Full interaction with instructors and fellow participants, same certification upon completion.","delivery.for_individuals":"For Individuals","delivery.you_can_register_for_any_of":"You can register for any of our WIDS certification programs and choose the format that fits your schedule and location:","delivery.for_companies_institutions":"For Companies & Institutions","delivery.we_work_with_organizations_to_design":"We work with organizations to design a training experience that fits their goals, headcount, and schedule:","delivery.on_site_at_your_institution":"On-Site at Your Institution","delivery.our_certified_facilitators_come_to_you":"Our certified facilitators come to you. We deliver the full program at your company or campus, using your real projects and teams as working examples.","delivery.in_person_at_a_regional_venue":"In-Person at a Regional Venue","delivery.prefer_to_bring_your_team_off":"Prefer to bring your team off-site? We can host your group at one of our regional training locations.","delivery.train_your_entire_team_remotely_without":"Train your entire team remotely, without travel costs or downtime — ideal for teams spread across multiple cities or countries.","delivery.hybrid_delivery":"Hybrid Delivery:","delivery.combine_in_person_and_virtual_attendance":"Combine in-person and virtual attendance in the same session — perfect for teams split between headquarters and branch offices.","delivery.how_it_works_for_companies":"How It Works for Companies","delivery.reach_out_to_us_with_your":"Reach out to us with your team size, goals, and preferred format","delivery.we_propose_a_tailored_schedule_and":"We propose a tailored schedule and delivery plan","delivery.we_confirm_dates_location_or_virtual":"We confirm dates, location (or virtual setup), and materials","delivery.your_team_completes_the_program_and":"Your team completes the program and receives WIDS certification","delivery.choose_your_format":"Choose your format","delivery.best_for_individuals_or_teams_who":"Best for individuals or teams who want flexibility without travel","delivery.best_for_those_who_prefer_hands":"Best for those who prefer hands-on, face-to-face learning","delivery.best_for_fixed_teams_some_on":"Best for fixed teams — some on-site, some remote","delivery.on_site_in_house":"On-Site (In-House)","delivery.best_for_companies_training_multiple_employees":"Best for companies training multiple employees together."},"ar":{"common.de_square_global_home":"الصفحة الرئيسية لدي سكوير جلوبال","common.de_square_global":"دي سكوير جلوبال","common.main_menu":"القائمة الرئيسية","common.home":"الرئيسية","common.about_us":"تعرّف علينا","common.delivery_options_booking":"خيارات التدريب والحجز","common.our_clients":"عملاؤنا","common.programs":"البرامج{0}","common.wids_dacum_facilitator_certificate":"شهادة WIDS لميسّر DACUM","common.wids_course_design_workshop":"ورشة WIDS لتصميم المقررات","common.contact_us":"تواصل ويانا","common.open_menu":"افتح القائمة","common.request_a_book":"احجز الحين","common.mobile_menu":"قائمة الجوال","common.close_menu":"سكّر القائمة","common.explore_our_programs":"تعرّف على برامجنا ←","common.about_de_square_global":"عن دي سكوير جلوبال","common.delivery_options":"خيارات التدريب","common.wids_dacum_facilitator_workshop":"ورشة WIDS لتيسير DACUM","common.trusted_across_the_region":"محل ثقة في المنطقة","common.working_with_leading_educational_institutions":"نشتغل ويّا أبرز المؤسسات التعليمية","common.view_all_our_clients":"شوف كل عملائنا ←","common.online":"أونلاين","common.in_person":"حضوري","common.hybrid":"مدمج","common.our_experts":"خبراؤنا","common.learn_from_experienced_curriculum_professionals":"تعلّم من خبراء متمرّسين في المناهج","common.khaled_alduraie":"خالد الدريعي","common.curriculum_design_consultant":"مستشار تصميم المناهج","common.view_profile":"{0}شوف الملف","common.leah_osborn":"ليا أوزبورن","common.ph_d_director_wids_division":"دكتوراه، مديرة قسم WIDS","common.melinda_schroepfer":"ميليندا شروبفر","common.wids_learning_design_consultant":"استشارات تصميم التعلّم في WIDS","common.owen_smith":"أوين سميث","common.lynn_neitzel":"لين نايتزل","common.performance_based_curriculum_for_real_world":"مناهج مبنية على الأداء تحقق نتائج على أرض الواقع","common.request_a_consultation":"اطلب استشارة","common.explore_our_programs_2":"تعرّف على برامجنا","common.let_s_design_your_next_industry":"خلّنا نصمم منهجك الجاي المتوافق مع سوق العمل سوا. تواصل ويّا دي سكوير جلوبال اليوم.","common.facebook":"فيسبوك","common.instagram":"إنستغرام","common.tiktok":"تيك توك","common.x_twitter":"إكس (تويتر)","common.snapchat":"سناب شات","common.linkedin":"لينكدإن","common.youtube":"يوتيوب","common.quick_links":"روابط سريعة","common.about_us_2":"تعرّف علينا","common.trusted_by":"اللي يثقون فينا","common.contact":"تواصل ويانا","common.programs_2":"البرامج","common.plot_6_block_14_yaqoub_tower":"قسيمة 6، قطعة 14، برج يعقوب، القبلة، الكويت","common.all_rights_reserved_to_the_company":"جميع الحقوق محفوظة للشركة © 2026 | {0}","common.dsquare_global":"دي سكوير جلوبال","common.call_us":"اتصل فينا","common.chat_on_whatsapp":"كلّمنا واتساب","common.format_options":"طرق الحضور","common.in_person_on_site":"حضوري (في الموقع)","common.virtual_live_online_via_video_conferencing":"عن بُعد (أونلاين مباشر عبر الاجتماعات المرئية)","common.hybrid_delivery_available_upon_request":"التدريب المدمج متوفر حسب الطلب","common.training_details":"تفاصيل التدريب","common.duration_5_full_days":"المدة: 5 أيام كاملة","common.cohort_size_up_to_20_participants":"حجم الدفعة: لين 20 مشارك","common.language_english_arabic":"اللغة: إنجليزي/عربي","common.5_day_workshop_schedule":"جدول الورشة (5 أيام)","common.day_01":"اليوم 01","common.day_02":"اليوم 02","common.day_03":"اليوم 03","common.day_04":"اليوم 04","common.day_05":"اليوم 05","common.workshop_competencies":"كفايات الورشة","common.who_should_attend":"منو تناسبه الورشة؟","common.curriculum_developers_and_instructional_designer":"مطوّري المناهج والمصممين التعليميين","common.prerequisites":"المتطلبات المسبقة","common.about_wids":"عن WIDS","common.wids_in_the_middle_east":"WIDS في الشرق الأوسط","common.in_2018_de_square_global_for":"في 2018، صارت شركة دي سكوير جلوبال للاستشارات التعليمية، ومقرها الكويت، الوكيل والموزع الحصري لبرامج وخدمات {0} في دول الخليج: البحرين، الكويت، عُمان، قطر، السعودية، والإمارات. وفي 2023، صارت دي سكوير جلوبال بعد الوكيل والموزع الحصري لبرامج وخدمات {1} في مصر، العراق، الأردن، لبنان، ليبيا، واليمن. وما في أي وكيل أو موزع ثاني عنده هالحقوق في هالدول. وبخبرة مجمّعة تتجاوز 50 سنة في التدريس والقيادة الأكاديمية وتصميم المناهج، يقدّم فريق دي سكوير جلوبال حلول {2} والاستشارات والتدريب عشان يساعد المؤسسات تبني برامج متوافقة مع سوق العمل ومحورها المتعلّم.","common.6602_normandy_lane_madison_wi_53719":"{0} | 6602 Normandy Lane, Madison, WI 53719 | {1} | {2}","common.www_wids_org":"www.wids.org","common.worldwide_instructional_design_system_empowering":"النظام العالمي للتصميم التعليمي | نمكّن المعلمين، ونطوّر القوى العاملة.","delivery.delivery_options_booking":"خيارات التدريب والحجز | دي سكوير جلوبال","delivery.learn_unwind_training_with_a_getaway":"تعلّم واستانس: تدريب مع سفرة:","delivery.learn_unwind_training_with_a_getaway_2":"تعلّم واستانس: تدريب مع سفرة: للمشاركين اللي جايين من دول عربية مثل مصر، نقدر نجمع لك التدريب الحضوري مع سفرة لوجهات مثل شرم الشيخ أو الغردقة. اسألنا عن مواعيد تدريب مرنة تناسب سفرك.","delivery.in_person_regional_sessions":"حضوري (جلسات إقليمية):","delivery.attend_our_scheduled_sessions_held_in":"احضر جلساتنا المجدولة اللي نقيمها في مدن مختارة بالمنطقة.","delivery.online_live_virtual":"أونلاين (مباشر عن بُعد)","delivery.join_live_sessions_from_anywhere_in":"انضم للجلسات المباشرة من أي مكان في الوطن العربي، بدون سفر. تفاعل كامل ويّا المدربين والمشاركين، ونفس الشهادة بعد ما تخلّص.","delivery.for_individuals":"للأفراد","delivery.you_can_register_for_any_of":"تقدر تسجّل في أي برنامج من برامج شهادات WIDS وتختار الطريقة اللي تناسب جدولك ومكانك:","delivery.for_companies_institutions":"للشركات والمؤسسات","delivery.we_work_with_organizations_to_design":"نشتغل ويّا المؤسسات عشان نصمم تجربة تدريب تناسب أهدافها وعدد موظفيها وجدولها:","delivery.on_site_at_your_institution":"في مقر مؤسستك","delivery.our_certified_facilitators_come_to_you":"ميسّرينا المعتمدين يجونك لين عندك. نقدّم البرنامج كامل في شركتك أو حرمك الجامعي، ونستخدم مشاريعك وفرقك الحقيقية كأمثلة عملية.","delivery.in_person_at_a_regional_venue":"حضوري في مقر إقليمي","delivery.prefer_to_bring_your_team_off":"تفضّل تاخذ فريقك برّا مقر العمل؟ نقدر نستضيف مجموعتك في واحد من مواقع التدريب الإقليمية عندنا.","delivery.train_your_entire_team_remotely_without":"درّب فريقك كامل عن بُعد، بدون تكاليف سفر أو توقف عن الشغل، وهذا مثالي للفرق الموزعة على أكثر من مدينة أو دولة.","delivery.hybrid_delivery":"التدريب المدمج:","delivery.combine_in_person_and_virtual_attendance":"اجمع بين الحضور الشخصي والحضور عن بُعد في نفس الجلسة، ويناسب وايد الفرق اللي موزعة بين المقر الرئيسي والفروع.","delivery.how_it_works_for_companies":"شلون تمشي الأمور للشركات","delivery.reach_out_to_us_with_your":"تواصل ويانا وعطنا حجم فريقك وأهدافك والطريقة اللي تفضّلها","delivery.we_propose_a_tailored_schedule_and":"نقترح عليك جدول وخطة تدريب مفصّلة على مقاسك","delivery.we_confirm_dates_location_or_virtual":"نأكد المواعيد والمكان (أو تجهيزات التدريب عن بُعد) والمواد","delivery.your_team_completes_the_program_and":"فريقك يخلّص البرنامج وياخذ شهادة WIDS","delivery.choose_your_format":"اختار الطريقة اللي تناسبك","delivery.best_for_individuals_or_teams_who":"الأنسب للأفراد أو الفرق اللي تبي مرونة بدون سفر","delivery.best_for_those_who_prefer_hands":"الأنسب للي يفضّلون التعلّم العملي وجهًا لوجه","delivery.best_for_fixed_teams_some_on":"الأنسب للفرق الثابتة: بعضهم في المقر وبعضهم عن بُعد","delivery.on_site_in_house":"في موقعكم (داخل المؤسسة)","delivery.best_for_companies_training_multiple_employees":"الأنسب للشركات اللي تبي تدرّب أكثر من موظف مع بعض."}}</script>
+<script>
+/* ---------- English / Arabic switcher ---------- */
+(function () {
+  var d = document.documentElement, DICT = { en: {}, ar: {} }, cur = 'en';
+  try { var j = JSON.parse(document.getElementById('i18n-data').textContent); DICT.en = j.en || {}; DICT.ar = j.ar || {}; } catch (e) {}
+  var units = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+  var attrEls = Array.prototype.slice.call(document.querySelectorAll('[data-i18n-attr]'));
+  units.forEach(function (el) { el.__kids = Array.prototype.filter.call(el.childNodes, function (n) { return n.nodeType === 1; }); });
+  function t(key) { var v = DICT[cur][key]; return v == null ? DICT.en[key] : v; }
+  function render(el, s) {
+    var kids = el.__kids, frag = document.createDocumentFragment();
+    String(s).split(/\{(\d+)\}/).forEach(function (part, i) {
+      if (i % 2) { if (kids[+part]) frag.appendChild(kids[+part]); }
+      else if (part) frag.appendChild(document.createTextNode(part));
+    });
+    while (el.firstChild) el.removeChild(el.firstChild);
+    el.appendChild(frag);
+  }
+  function apply(lang) {
+    cur = lang === 'ar' ? 'ar' : 'en';
+    d.lang = cur; d.dir = cur === 'ar' ? 'rtl' : 'ltr';
+    units.forEach(function (el) { var v = t(el.getAttribute('data-i18n')); if (v != null) render(el, v); });
+    attrEls.forEach(function (el) {
+      el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
+        var i = pair.indexOf(':'), v = t(pair.slice(i + 1));
+        if (i > 0 && v != null) el.setAttribute(pair.slice(0, i), v);
+      });
+    });
+    document.querySelectorAll('.lang-sw button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === cur)); });
+    document.querySelectorAll('.lang-fab').forEach(function (f) {
+      f.querySelector('.lf-en').className = 'lf-en' + (cur === 'en' ? '' : ' lf-off');
+      f.querySelector('.lf-ar').className = 'lf-ar' + (cur === 'ar' ? '' : ' lf-off');
+    });
+    d.classList.remove('i18n-wait');
+    try { document.dispatchEvent(new CustomEvent('dsg:lang', { detail: cur })); } catch (e) {}
+  }
+  window.dsgT = function (key, fallback) { var v = t(key); return v == null ? fallback : v; };
+  window.dsgSetLang = function (lang) { try { localStorage.setItem('dsg-lang', lang); } catch (e) {} apply(lang); };
+  /* Smooth 0.8s switch: fade the page out (0.4s), change text + direction while it is hidden, fade back in (0.4s) */
+  var busy = false;
+  function switchLang(lang) {
+    if (busy || lang === cur) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { window.dsgSetLang(lang); return; }
+    busy = true;
+    d.classList.add('lang-anim');
+    void d.offsetWidth;
+    d.classList.add('lang-fade');
+    setTimeout(function () {
+      var y = window.scrollY;
+      window.dsgSetLang(lang);
+      window.scrollTo(0, y);
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { d.classList.remove('lang-fade'); });
+      });
+      setTimeout(function () { d.classList.remove('lang-anim'); busy = false; }, 420);
+    }, 400);
+  }
+  window.dsgSwitchLang = switchLang;
+  document.querySelectorAll('.lang-sw button').forEach(function (b) {
+    b.addEventListener('click', function () { switchLang(b.getAttribute('data-lang')); });
+  });
+  document.querySelectorAll('.lang-fab').forEach(function (f) {
+    f.addEventListener('click', function () { switchLang(cur === 'ar' ? 'en' : 'ar'); });
+  });
+  var start = window.__dsgLang === 'ar' ? 'ar' : 'en';
+  try { if (new URLSearchParams(location.search).get('lang')) localStorage.setItem('dsg-lang', start); } catch (e) {}
+  apply(start);
+  /* On a web server, read i18n/en.json and i18n/ar.json so edited text shows without rebuilding */
+  if (/^https?:$/.test(location.protocol) && window.fetch) {
+    ['en', 'ar'].forEach(function (lang) {
+      fetch('i18n/' + lang + '.json', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (j) {
+          Object.keys(j).forEach(function (g) {
+            if (j[g] && typeof j[g] === 'object') Object.keys(j[g]).forEach(function (k) { DICT[lang][g + '.' + k] = j[g][k]; });
+          });
+          if (lang === cur) apply(cur);
+        })
+        .catch(function () {});
+    });
+  }
+})();
 </script>
 </body>
 </html>
