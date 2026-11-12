@@ -1,24 +1,11 @@
-#!/usr/bin/env python3
-"""
-Copies the text in i18n/en.json and i18n/ar.json into every page of the site.
 
-When the site runs on a web server, the pages read i18n/en.json and i18n/ar.json
-directly, so a text change shows up as soon as the JSON file is uploaded.
-Each page also carries its own copy of the text, so it still works when opened
-straight from a folder on your computer. Run this script after editing the JSON
-files to refresh those copies:
-
-    python3 update-translations.py
-
-It only needs Python 3 (no extra packages) and must sit next to the .html files.
-"""
 import json
 import pathlib
 import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-BLOCK = re.compile(r'(<script type="application/json" id="i18n-data">)(.*?)(</script>)', re.S)
+BLOCK = re.compile(r'(/\*I18N-DATA\*/)(.*?)(/\*END-I18N-DATA\*/)', re.S)
 
 
 def flatten(nested):
@@ -45,11 +32,12 @@ def payload(html, en, ar):
     return data.replace('</', '<\\/')
 
 
-def embed(html, en, ar):
-    if not BLOCK.search(html):
+def embed(js, html, en, ar):
+    """Replace the text copy inside a page's .js file (keys are read from its .html)."""
+    if not BLOCK.search(js):
         raise ValueError('translation block not found')
     data = payload(html, en, ar)
-    return BLOCK.sub(lambda m: m.group(1) + data + m.group(3), html, count=1)
+    return BLOCK.sub(lambda m: m.group(1) + data + m.group(3), js, count=1)
 
 
 def main(folder=HERE):
@@ -59,9 +47,9 @@ def main(folder=HERE):
     missing = [k for k in en if k not in ar]
     for page in sorted(folder.glob('*.html')):
         html = page.read_text(encoding='utf-8')
-        if 'id="i18n-data"' not in html:
+        if '/*I18N-DATA*/' not in html:
             continue
-        page.write_text(embed(html, en, ar), encoding='utf-8')
+        page.write_text(embed(html, html, en, ar), encoding='utf-8')
         print('updated', page.name)
     if missing:
         print(f'\nNote: {len(missing)} text(s) have no Arabic yet, so they show in English:')
